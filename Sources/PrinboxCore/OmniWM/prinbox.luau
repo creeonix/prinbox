@@ -70,7 +70,8 @@ local function problem(result)
 end
 
 local running = false
-local refreshWanted = false
+-- From the click until the forced run it asked for is done.
+local refreshing = false
 -- After a failed fetch: when to ask GitHub again, and the check the failed run still had.
 local pause = nil
 
@@ -99,9 +100,11 @@ local function run(arguments, done)
     omniwm.launch(argv, function(result)
         running = false
         done(result)
-        if refreshWanted then
-            refreshWanted = false
+        if refreshing and #arguments > 0 then
             run({}, show)
+        else
+            refreshing = false
+            set("busy", "")
         end
     end)
     running = true
@@ -127,9 +130,12 @@ end
 omniwm.timer({ afterSeconds = 1 }, tick)
 omniwm.timer({ everySeconds = EVERY_SECONDS }, tick)
 omniwm.command("PRInbox: Refresh", function()
-    if running then
-        refreshWanted = true
-    else
+    if refreshing then
+        return
+    end
+    refreshing = true
+    set("busy", "1")
+    if not running then
         run({}, show)
     end
 end, { fromWidgets = true })

@@ -243,6 +243,32 @@ test("the refresh command is callable from the widget and fetches", function()
   equal(vim.tbl_contains(host.finish({ stdout = document({}) }), "--max-age"), false, "serves the cache")
 end)
 
+test("a refresh shows until its answer is in, a timer run does not", function()
+  local host = feed()
+  local refresh = host.commands["PRInbox: Refresh"].run
+  host.vars["prinbox.busy"] = "1" -- left by a reload in the middle of a refresh
+  host.timers[1].run()
+  host.finish({ stdout = document({ pull() }) })
+  equal(host.vars["prinbox.busy"], "", "timer")
+  host.timers[2].run()
+  refresh()
+  equal(host.vars["prinbox.busy"], "1", "at once, even when it has to wait")
+  host.finish({ stdout = document({ pull() }) })
+  equal(host.vars["prinbox.busy"], "1", "until its own run")
+  refresh()
+  local env = widget()
+  local panel = env.popout(context(host.vars))
+  equal(has(panel, "Refreshing…"), true, "text")
+  local icon = find(panel, "refresh")[1]
+  equal({ icon.color, icon.loop.rotate[2] }, { "accent", 360 }, "spins")
+  host.finish({ code = 1, stdout = document({ pull() }) })
+  equal(host.vars["prinbox.busy"], "", "done")
+  equal(#host.launches, 0, "a click during a refresh does not ask again")
+  panel = env.popout(context(host.vars))
+  equal(has(panel, "Refreshing…"), false)
+  equal(find(panel, "refresh")[1].loop, nil, "still")
+end)
+
 test("a long inbox with non-ASCII titles survives the 4096-byte variables", function()
   local rows = {}
   for index = 1, 40 do

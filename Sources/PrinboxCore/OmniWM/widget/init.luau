@@ -20,6 +20,7 @@ local LIST_HEIGHT = 560
 local ROW_HEIGHT = 44
 local HEADING_HEIGHT = 34
 local MORE_HEIGHT = 26
+local SPIN_SECONDS = 1
 
 -- Outlines, not the app's filled circles: OmniWM tints every layer of a symbol, which hides the inner mark.
 local CI = {
@@ -305,17 +306,19 @@ function popout(ctx)
     local message = errorText(document, problem)
     document = fetched(document)
     local checked = document and epoch(document.checkedAt)
+    local busy = (ctx.data.vars or {})["prinbox.busy"] == "1"
     local panel = { gap = 8 }
     panel[1] = ui.row{ w = WIDTH, pad = PAD, gap = 8,
         look.text{ text = document and document.badge .. " waiting on you" or "PRInbox", size = 15,
             weight = "bold", grow = 1 },
-        look.text{ text = checked and "Updated " .. (ctx.format.date(checked, "jmm") or "") or "", size = 11,
+        look.text{ text = busy and "Refreshing…" or checked and "Updated " .. (ctx.format.date(checked, "jmm") or "") or "", size = 11,
             color = "secondaryForeground" },
         ui.box{ key = "refresh", pad = 4, radius = look.radius(6), hover = look.hover, help = "Refresh now",
             onClick = function()
                 omniwm.invokeFlexCommand(REFRESH)
             end,
-            look.glyph{ name = "arrow.clockwise", size = 12, color = "secondaryForeground" } } }
+            look.glyph{ name = "arrow.clockwise", size = 12, color = busy and "accent" or "secondaryForeground",
+                loop = busy and { rotate = { 0, 360, SPIN_SECONDS } } or nil } } }
     if message then
         panel[#panel + 1] = look.text{ text = flatten(message), size = 12, color = "error", lines = 4,
             maxWidth = INNER }

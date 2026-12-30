@@ -35,7 +35,8 @@ To remove it, take the widget off the bar and the line out of `init.luau`, then 
 - **The bar:** the count of what waits on you; dimmed with no number when nothing does; red with `!` when the last
   fetch failed (the tooltip says why); `…` until the first run finishes.
 - **Click:** the sections of the inbox. A row opens its pull request, or GitHub's diff since your review when there is
-  one; "N more on GitHub" opens the section's page; the arrow fetches now.
+  one; "N more on GitHub" opens the section's page; the arrow fetches now and takes the accent
+  color until the answer is in (it also turns, unless animations are off in OmniWM).
 - **Colors:** the reason a row is there is red when something is broken (CI, conflicts, changes requested), yellow
   when someone wants an answer and green when it can merge. A green or red row is one you approved or requested
   changes on, as in the app.
