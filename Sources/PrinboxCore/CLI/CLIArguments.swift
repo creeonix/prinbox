@@ -37,6 +37,7 @@ public enum Command: Sendable, Equatable {
     case unsnooze(id: String)
     case open(id: String)
     case mcp
+    case installOmniWM
     case version
     case help
 }
@@ -60,7 +61,7 @@ public struct UsageError: Error, Equatable, Sendable {
     public init(message: String) { self.message = message }
 }
 
-/// The `prinbox` command line, parsed by hand: six commands and a handful of flags.
+/// The `prinbox` command line, parsed by hand: seven commands and a handful of flags.
 public enum CLIArguments {
     public static let usage = """
         usage: prinbox <command> [options]
@@ -77,6 +78,7 @@ public enum CLIArguments {
           unsnooze <id>     wake it
           open <id>         open it in the browser
           mcp               serve the inbox to AI agents over stdio (Model Context Protocol)
+          install omniwm    copy the bar widget into OmniWM's config, or update it (see docs/omniwm.md)
 
         options:
           --settings <path> the settings file (default ~/.config/prinbox/settings.json)
@@ -167,6 +169,9 @@ public enum CLIArguments {
         case "mcp":
             guard rest.isEmpty else { throw UsageError(message: "mcp takes no argument") }
             command = .mcp
+        case "install":
+            guard rest == ["omniwm"] else { throw UsageError(message: "install needs one target: omniwm") }
+            command = .installOmniWM
         default:
             throw UsageError(message: "unknown command '\(name)'")
         }

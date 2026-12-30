@@ -41,6 +41,18 @@ public enum CLI {
         case .mcp:
             await MCPServer(makeContext: makeContext ?? { context }, readLine: readLine, write: stdout).serve()
             return 0
+        case .installOmniWM:
+            guard let config = context.omniwmConfig else {
+                stderr("prinbox: OmniWM runs on macOS only\n")
+                return 1
+            }
+            do {
+                stdout(try OmniWMInstaller(config: config).install())
+                return 0
+            } catch {
+                stderr("prinbox: \((error as? OmniWMInstaller.Failure)?.message ?? error.localizedDescription)\n")
+                return 1
+            }
         }
     }
 

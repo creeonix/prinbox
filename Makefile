@@ -47,7 +47,7 @@ format:
 coverage:
 	SWIFT_TEST_FLAGS="$(SWIFT_TEST_FLAGS)" scripts/coverage.sh 80
 
-# The Neovim, Emacs and tmux plugins against a stub of the command; suites whose tool is missing are skipped.
+# The Neovim, Emacs, tmux and OmniWM plugins against a stub of the command; suites whose tool is missing are skipped.
 test-adapters:
 	Tests/Adapters/run.sh
 

@@ -11,11 +11,15 @@ enum Composition {
             let opener: URLOpening = ProcessURLOpener(
                 executable: URL(fileURLWithPath: "/usr/bin/xdg-open"), logger: logger)
             let notifyNote: String? = nil
+            let omniwmConfig: URL? = nil
         #else
             let directories: Directories = MacDirectories()
             let delivery: NotificationDelivering = NoDelivery()
             let opener: URLOpening = ProcessURLOpener(executable: URL(fileURLWithPath: "/usr/bin/open"), logger: logger)
             let notifyNote: String? = "notifications on macOS are delivered by PRInbox.app"
+            // Beside our own directory: OmniWM reads $XDG_CONFIG_HOME, or ~/.config, too.
+            let omniwmConfig: URL? = directories.config.deletingLastPathComponent()
+                .appendingPathComponent("omniwm", isDirectory: true)
         #endif
         let settingsURL =
             invocation.settingsPath.map { URL(fileURLWithPath: $0) }
@@ -31,6 +35,7 @@ enum Composition {
             followReviewThreads: settings.object(forKey: FetchSettings.key) as? Bool ?? true,
             scope: SearchScope.read(from: settings, logger: logger),
             ghOverride: locator.overridePath, delivery: delivery, opener: opener, notifyNote: notifyNote,
+            omniwmConfig: omniwmConfig,
             clock: { Date() }, logger: logger, version: Version.string)
     }
 }

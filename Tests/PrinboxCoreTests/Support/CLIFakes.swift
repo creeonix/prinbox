@@ -18,12 +18,13 @@ func makeContext(
     persistence: StatePersisting = MemoryStatePersistence(),
     lock: FileLock? = nil, followReviewThreads: Bool = true, scope: SearchScope = .none, ghOverride: String? = nil,
     delivery: NotificationDelivering = FakeDelivery(), opener: URLOpening = FakeOpener(), notifyNote: String? = nil,
+    omniwmConfig: URL? = nil,
     clock: @escaping @Sendable () -> Date = { date("2026-08-10T12:00:00Z") }, logger: Logging = NullLogging(),
     version: String = "0.5.0-test"
 ) -> RunContext {
     RunContext(
         fetcher: fetcher, cache: cache, persistence: persistence, lock: lock, followReviewThreads: followReviewThreads,
-        scope: scope, ghOverride: ghOverride, delivery: delivery, opener: opener, notifyNote: notifyNote, clock: clock,
-        logger: logger,
+        scope: scope, ghOverride: ghOverride, delivery: delivery, opener: opener, notifyNote: notifyNote,
+        omniwmConfig: omniwmConfig, clock: clock, logger: logger,
         version: version)
 }

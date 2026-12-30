@@ -15,6 +15,8 @@ public struct RunContext: Sendable {
     public let opener: URLOpening
     /// Printed once when `--notify` is given and this platform's delivery is a no-op (macOS).
     public let notifyNote: String?
+    /// OmniWM's config directory, for `install omniwm`; null where OmniWM does not run.
+    public let omniwmConfig: URL?
     public let clock: @Sendable () -> Date
     public let logger: Logging
     public let version: String
@@ -23,7 +25,8 @@ public struct RunContext: Sendable {
         fetcher: InboxFetching, cache: CacheStoring, persistence: StatePersisting, lock: FileLock?,
         followReviewThreads: Bool, scope: SearchScope = .none, ghOverride: String?, delivery: NotificationDelivering,
         opener: URLOpening,
-        notifyNote: String?, clock: @escaping @Sendable () -> Date, logger: Logging, version: String
+        notifyNote: String?, omniwmConfig: URL? = nil, clock: @escaping @Sendable () -> Date, logger: Logging,
+        version: String
     ) {
         self.fetcher = fetcher
         self.cache = cache
@@ -35,6 +38,7 @@ public struct RunContext: Sendable {
         self.delivery = delivery
         self.opener = opener
         self.notifyNote = notifyNote
+        self.omniwmConfig = omniwmConfig
         self.clock = clock
         self.logger = logger
         self.version = version
