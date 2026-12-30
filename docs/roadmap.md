@@ -73,6 +73,12 @@ The experiment behind it (2026-10-08, the live inbox, read-only): a submitted re
 diff unchanged (4 pull requests observed), so comparing the review's commit with the head is exactly GitHub's own
 "changes since your last review", where comparing dates mislabels 3 of the 4.
 
+## 0.9.0: a widget for OmniWM
+
+OmniWM's bar covers the menu bar, and its mirror of the icon could not open the popover in place. A widget of our own
+draws the count and the inbox from `prinbox inbox --format json`, and `prinbox install omniwm` puts it there: its two
+Luau files are compiled into the command, because OmniWM has no plugin manager to fetch them.
+
 ## 1.0.0: Linux
 
 The same inbox on a Linux desktop, from the same core and the same `state.json`:

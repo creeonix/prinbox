@@ -1,3 +1,14 @@
+## What's new in 0.9.0
+
+- **A widget for OmniWM's bar.** OmniWM covers the menu bar and by default shows PRInbox's icon with "Unavailable" for
+  a menu. The new widget draws the pull-request symbol and the count in your bar's palette, with the inbox as a
+  dropdown under it: what each row is waiting for in red, yellow or green, your verdict as a green or red wash, and a
+  click opens the pull request, or GitHub's diff since your review.
+- **`prinbox install omniwm`** writes it into OmniWM's config, from a Homebrew install too, and updates it after an
+  upgrade. Your own `init.luau` and `shell.luau` are never edited; the command prints what is left to do. Snoozing
+  stays in the app. See `docs/omniwm.md`.
+- The app is unchanged since 0.8.1.
+
 ## What's new in 0.8.1
 
 - **Signed and notarized.** The app and the `prinbox` command are signed with a Developer ID and notarized by
