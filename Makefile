@@ -2,7 +2,7 @@ PRODUCT    := PrinboxApp
 EXECUTABLE := Prinbox
 APP_NAME   := PRInbox
 BUNDLE_ID  := io.github.creeonix.prinbox
-VERSION    ?= 0.8.1
+VERSION    ?= 0.9.0
 BUILD_DIR  := build
 APP        := $(BUILD_DIR)/$(APP_NAME).app
 DMG        := $(BUILD_DIR)/$(APP_NAME)-$(VERSION).dmg
@@ -47,7 +47,7 @@ format:
 coverage:
 	SWIFT_TEST_FLAGS="$(SWIFT_TEST_FLAGS)" scripts/coverage.sh 80
 
-# The Neovim, Emacs and tmux plugins against a stub of the command; suites whose tool is missing are skipped.
+# The Neovim, Emacs, tmux and OmniWM plugins against a stub of the command; suites whose tool is missing are skipped.
 test-adapters:
 	Tests/Adapters/run.sh
 

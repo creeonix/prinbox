@@ -6,7 +6,10 @@ import PackageDescription
 // differ from the app's product in more than case, since the build volume is case-insensitive.
 var products: [Product] = [.executable(name: "prinbox", targets: ["PrinboxCLI"])]
 var targets: [Target] = [
-    .target(name: "PrinboxCore"),
+    // Compiled into the binary, so `prinbox install omniwm` works from a Homebrew install without a checkout.
+    .target(
+        name: "PrinboxCore",
+        resources: [.embedInCode("OmniWM/prinbox.luau"), .embedInCode("OmniWM/widget/init.luau")]),
     .executableTarget(name: "PrinboxCLI", dependencies: ["PrinboxCore"]),
     .testTarget(name: "PrinboxCoreTests", dependencies: ["PrinboxCore"], exclude: ["Fixtures", "Golden"]),
 ]

@@ -58,6 +58,14 @@ import Testing
         #expect(usageError("mcp --notify") == "--notify applies to inbox only")
     }
 
+    @Test func installTakesOnlyOmniWM() throws {
+        #expect(try parse("install omniwm").command == .installOmniWM)
+        #expect(usageError("install") == "install needs one target: omniwm")
+        #expect(usageError("install waybar") == "install needs one target: omniwm")
+        #expect(usageError("install omniwm twice") == "install needs one target: omniwm")
+        #expect(usageError("install omniwm --cached") == "--cached applies to inbox only")
+    }
+
     @Test func printVersionAndHelp() throws {
         #expect(try parse("print").command == .print)
         #expect(try parse("--version").command == .version)
@@ -82,7 +90,8 @@ import Testing
 
     @Test func usageNamesEveryCommand() {
         for word in [
-            "inbox", "print", "snooze", "unsnooze", "open", "mcp", "--format", "--cached", "--max-age", "--notify",
+            "inbox", "print", "snooze", "unsnooze", "open", "mcp", "install", "--format", "--cached", "--max-age",
+            "--notify",
             "--settings", "--verbose", "--version", "--help",
         ] {
             #expect(CLIArguments.usage.contains(word), "\(word) missing from usage")

@@ -213,6 +213,7 @@ prinbox snooze PR_kwDOA1                     # park a pull request (ids come fro
 prinbox unsnooze PR_kwDOA1
 prinbox open PR_kwDOA1                       # open it in the browser
 prinbox mcp                                  # serve the inbox to AI agents over stdio (see AI agents)
+prinbox install omniwm                       # the OmniWM bar widget (docs/omniwm.md)
 ```
 
 A tmux status segment: `#(prinbox inbox --format tmux --max-age 60)`. An fzf picker:
@@ -282,6 +283,13 @@ set -g @plugin 'creeonix/prinbox'
 set -g status-right '#{prinbox_status} | %H:%M'
 ```
 
+OmniWM ([docs/omniwm.md](docs/omniwm.md)): a widget for its bar, with the count and the inbox as a dropdown under it.
+Rows open; snoozing stays in the app.
+
+```sh
+prinbox install omniwm      # again after an upgrade
+```
+
 ## Privacy and security
 
 - **No token handling:** GitHub access goes only through `gh api graphql`. PRInbox has no OAuth app,
@@ -323,7 +331,7 @@ Other targets:
 | Target | What it does |
 |---|---|
 | `make test` | runs the Swift Testing suite |
-| `make test-adapters` | runs the Neovim, Emacs and tmux suites that have their tool installed |
+| `make test-adapters` | runs the Neovim, Emacs, tmux and OmniWM suites that have their tool installed |
 | `make lint` | runs swift-format lint, plus a check for `@State`/`#Preview` |
 | `make coverage` | runs the tests with coverage; fails below 80% for PrinboxCore |
 | `make run` | runs the app from the build directory |
@@ -344,7 +352,8 @@ Other targets:
   - `Sources/PrinboxCLI` is the command's `main.swift` and composition root.
   - `lua/`, `plugin/`, `prinbox.el`, `prinbox.tmux` and `tmux/` are the editor and tmux plugins, at the root
     because their package managers expect that; `Tests/Adapters/` holds their tests over a stub of the command
-    (`make test-adapters`).
+    (`make test-adapters`). The OmniWM widget is in `Sources/PrinboxCore/OmniWM`, compiled into the command, which
+    installs it.
 - **Fixtures:** `scripts/record-fixture.sh <name>` records the live inbox as a two-phase fixture (the
   search and the detail batches). It rebuilds the response from an allowlist of fields and replaces
   repositories, logins, titles, URLs and ids with placeholders, and a test checks every string in every
@@ -368,8 +377,8 @@ Other targets:
 ## Roadmap
 
 See [docs/roadmap.md](docs/roadmap.md): a shared core with a `prinbox` command and stacked PRs (0.5.0), an MCP server
-(0.6.0), editor and tmux adapters with default repositories (0.7.0), since your review (0.8.0), and Linux support for
-Hyprland and KDE (1.0.0).
+(0.6.0), editor and tmux adapters with default repositories (0.7.0), since your review (0.8.0), a widget for
+OmniWM (0.9.0), and Linux support for Hyprland and KDE (1.0.0).
 
 ## Credits
 

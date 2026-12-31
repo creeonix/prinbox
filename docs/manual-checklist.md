@@ -90,6 +90,8 @@ Run them before a release.
 - [ ] `:Prinbox` in Neovim, `M-x prinbox` in Emacs and `prefix + P` in tmux list the rows; `s` (or `ctrl-s`) on a
   row moves it to Waiting on others in the popover within a second; Enter opens the pull request.
 - [ ] The Neovim count and the Emacs mode line show the badge; `#{prinbox_status}` in the tmux status line too.
+- [ ] `prinbox install omniwm`, then prinbox added to OmniWM's bar: the count matches the menu bar, the dropdown opens
+  under the icon, and clicking a row opens the pull request and closes the dropdown. A second run says `unchanged`.
 - [ ] On the live account, a PR you approved whose author pushed since sits in Take another look with a green wash
   and "N commits since you approved" (or "rewritten since you approved"); Enter lands on GitHub's "files" tab
   showing only the changes since your review.
