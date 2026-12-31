@@ -35,6 +35,9 @@ jobs:
           if grep -q '@[A-Z0-9_]*@' <<<"$out"; then echo "placeholder left in the rendered tap files" >&2; exit 1; fi
       - name: Test with coverage
         run: make coverage
+      # The universal build goes through another build system than `swift test`; without this only a tag finds out.
+      - name: Universal release build
+        run: make build cli
   linux:
     runs-on: ubuntu-latest
     container: swift:6.4

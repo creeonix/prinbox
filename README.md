@@ -352,8 +352,8 @@ Other targets:
   - `Sources/PrinboxCLI` is the command's `main.swift` and composition root.
   - `lua/`, `plugin/`, `prinbox.el`, `prinbox.tmux` and `tmux/` are the editor and tmux plugins, at the root
     because their package managers expect that; `Tests/Adapters/` holds their tests over a stub of the command
-    (`make test-adapters`). The OmniWM widget is in `Sources/PrinboxCore/OmniWM`, compiled into the command, which
-    installs it.
+    (`make test-adapters`). The OmniWM widget is in `Sources/PrinboxCore/OmniWM`, carried by the command, which
+    installs it; run `make embed` after editing it.
 - **Fixtures:** `scripts/record-fixture.sh <name>` records the live inbox as a two-phase fixture (the
   search and the detail batches). It rebuilds the response from an allowlist of fields and replaces
   repositories, logins, titles, URLs and ids with placeholders, and a test checks every string in every
