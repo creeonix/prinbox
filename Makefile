@@ -29,7 +29,7 @@ NOTARY_ARGS   ?= --keychain-profile prinbox
 TESTING_PLUGINS := $(shell d="$$(dirname "$$(dirname "$$(xcrun --find swift)")")/lib/swift/host/plugins/testing"; [ -d "$$d" ] && echo "$$d")
 SWIFT_TEST_FLAGS := $(if $(TESTING_PLUGINS),-Xswiftc -plugin-path -Xswiftc $(TESTING_PLUGINS))
 
-.PHONY: test lint format coverage build icon app dmg notarize install uninstall run clean cli install-cli cli-tarball notarize-cli require-identity test-adapters
+.PHONY: test lint format coverage build icon app dmg notarize install uninstall run clean cli install-cli cli-tarball notarize-cli require-identity test-adapters embed
 
 test:
 	swift test $(SWIFT_TEST_FLAGS)
@@ -50,6 +50,10 @@ coverage:
 # The Neovim, Emacs, tmux and OmniWM plugins against a stub of the command; suites whose tool is missing are skipped.
 test-adapters:
 	Tests/Adapters/run.sh
+
+# Copies the OmniWM widget into the Swift file the command carries it in; run it after editing the widget.
+embed:
+	scripts/embed-omniwm.sh
 
 build:
 	swift build -c release --product $(PRODUCT) $(ARCH_FLAGS)

@@ -18,8 +18,8 @@ struct OmniWMInstaller {
         guard FileManager.default.fileExists(atPath: config.path, isDirectory: &isDirectory), isDirectory.boolValue
         else { throw Failure(message: "no OmniWM config at \(config.path); start OmniWM once first") }
         var report = [
-            try write(Data(PackageResources.prinbox_luau), to: "prinbox.luau"),
-            try write(Data(PackageResources.init_luau), to: "shell/widgets/prinbox/init.luau"),
+            try write(Data(OmniWMFiles.feed.utf8), to: "prinbox.luau"),
+            try write(Data(OmniWMFiles.widget.utf8), to: "shell/widgets/prinbox/init.luau"),
         ]
         var steps: [String] = []
         let initFile = config.appendingPathComponent("init.luau")
